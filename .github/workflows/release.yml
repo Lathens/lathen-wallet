@@ -1,0 +1,32 @@
+# Builds the desktop wallet and the connector from this source and publishes them with checksums.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - run: npm ci --prefix privacy-research
+      - run: npm ci --prefix shielded-core
+      - run: node wallet-web/tools/vendor.mjs --check
+      - run: npm ci
+        working-directory: wallet-desktop
+      - run: node --test tests/lib.test.mjs
+        working-directory: wallet-desktop
+      - run: node fetch-tor.mjs
+        working-directory: wallet-desktop
+      - run: npm run dist
+        working-directory: wallet-desktop
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: "false" }
+      - shell: bash
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir out && cp wallet-desktop/dist/*.exe wallet-business/dist/lathen-connector.zip out/
+          cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" * --repo "$GITHUB_REPOSITORY" --title "Lathen Wallet ${GITHUB_REF_NAME#v}" --notes "Windows installer, portable app and platform connector, built by GitHub from this source. Compare the SHA-256 with SHA256SUMS.txt."

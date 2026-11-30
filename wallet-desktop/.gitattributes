@@ -1,0 +1,7 @@
+build.mjs text eol=lf
+fetch-tor.mjs text eol=lf
+main.mjs text eol=lf
+preload.cjs text eol=lf
+package.json text eol=lf
+lib/** text eol=lf
+ui/** text eol=lf

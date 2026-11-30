@@ -1,0 +1,8 @@
+{
+  "name": "lathen-shielded-core",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test --test-concurrency=2 tests/*.test.mjs" },
+  "dependencies": { "@noble/post-quantum": "0.7.1" }
+}

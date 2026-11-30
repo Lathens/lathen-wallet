@@ -1,0 +1,12 @@
+{
+  "walletOrigin": "https://wallet.lathens.org",
+  "siteOrigins": ["https://lathens.org", "https://lathens.fun"],
+  "nodeUrl": "https://node.lathens.org",
+  "indexerUrl": "https://api.lathens.org",
+  "mediaUrl": "https://media.lathens.org",
+  "genesis": "config/genesis.json",
+  "kdfIterations": 600000,
+  "autoLockMinutes": 10,
+  "allowLoopbackNode": true,
+  "prover": { "module": "vendor/lathen-v5/js/lathen-v5.mjs", "testOnlyStub": false }
+}

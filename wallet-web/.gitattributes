@@ -1,0 +1,4 @@
+# Served bytes must equal the hashed bytes (release.json, script integrity): never convert line endings.
+* text eol=lf
+*.png binary
+*.wasm binary

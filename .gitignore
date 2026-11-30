@@ -1,0 +1,7 @@
+node_modules/
+dist/
+target/
+*.log
+wallet-desktop/app/
+wallet-desktop/vendor-tor/
+wallet-desktop/release-pin.json

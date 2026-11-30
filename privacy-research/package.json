@@ -1,0 +1,1 @@
+{"name":"lathen-privacy-research","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs"},"dependencies":{"@noble/post-quantum":"0.7.1"}}
